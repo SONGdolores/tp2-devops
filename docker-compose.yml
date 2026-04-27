@@ -17,9 +17,20 @@ services:
     container_name: prometheus
     volumes:
       - /root/tp2-devops/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - /root/tp2-devops/prometheus/alerts.yml:/etc/prometheus/alerts.yml
       - prometheus_data:/prometheus
     ports:
       - "9091:9090"
+    networks:
+      - monitoring
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    container_name: alertmanager
+    volumes:
+      - /root/tp2-devops/alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+    ports:
+      - "9093:9093"
     networks:
       - monitoring
 

@@ -1,0 +1,30 @@
+groups:
+  - name: inptic-alerts
+    rules:
+
+      - alert: ApplicationDown
+        expr: up{job="inptic-app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Application INPTIC est DOWN !"
+          description: "L'application ne répond plus depuis 30 secondes."
+
+      - alert: TropEtudiants
+        expr: app_student_count > 10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Nombre d'étudiants élevé"
+          description: "Il y a plus de 10 étudiants dans la base de données."
+
+      - alert: TauxRequetesEleve
+        expr: rate(app_request_count_total[1m]) > 10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Taux de requêtes élevé"
+          description: "Plus de 10 requêtes par seconde sur l'application."
