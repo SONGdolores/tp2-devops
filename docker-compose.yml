@@ -7,6 +7,8 @@ services:
     container_name: inptic-app
     ports:
       - "5000:5000"
+    volumes:
+      - sqlite_data:/app/instance
     networks:
       - monitoring
 
@@ -15,6 +17,7 @@ services:
     container_name: prometheus
     volumes:
       - /root/tp2-devops/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
     ports:
       - "9091:9090"
     networks:
@@ -27,9 +30,16 @@ services:
       - "3000:3000"
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin123
+    volumes:
+      - grafana_data:/var/lib/grafana
     networks:
       - monitoring
 
 networks:
   monitoring:
     driver: bridge
+
+volumes:
+  sqlite_data:
+  prometheus_data:
+  grafana_data:
