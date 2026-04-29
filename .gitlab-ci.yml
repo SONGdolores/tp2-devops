@@ -1,0 +1,33 @@
+stages:
+  - build
+  - deploy
+  - validate
+
+build:
+  stage: build
+  script:
+    - echo "Construction de l image Docker..."
+    - cd /root/tp2-devops
+    - docker build -t inptic-app:latest ./app
+  tags:
+    - inptic-runner
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Déploiement via docker-compose..."
+    - cd /root/tp2-devops
+    - docker-compose down || true
+    - docker-compose up -d
+  tags:
+    - inptic-runner
+
+validate:
+  stage: validate
+  script:
+    - echo "Validation de l application..."
+    - sleep 5
+    - curl -f http://localhost:5000/ || exit 1
+    - echo "Application OK !"
+  tags:
+    - inptic-runner
